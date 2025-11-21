@@ -97,8 +97,8 @@ function initGameCarousel() {
     },
     {
       name: "Fusionn clicker",
-      image: "./asset/img/fusionclicker.png",
-      imageDesktop: "./asset/img/fusionclicker.png",
+      image: "./asset/img/Fusionclicker.png",
+      imageDesktop: "./asset/img/Fusionclicker.png",
       link: "./html/fusionclicker.html",
     },
     {
