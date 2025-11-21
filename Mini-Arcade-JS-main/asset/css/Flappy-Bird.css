@@ -243,7 +243,7 @@ body::before {
   left: 26%;
   width: clamp(3.25rem, 10.5vw, 4.5rem);
   aspect-ratio: 1;
-  background: url("./../../  asset/img/oiseau-flappy.png") center / contain no-repeat transparent;
+  background: url("./../../asset/img/oiseau-flappy.png") center / contain no-repeat transparent;
   transform: translateY(0);
   transition: box-shadow 0.2s ease, transform 0.1s ease;
   z-index: 3;
