@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HKNIF —quizz Horror </title>
+  <meta name="description" content="page jeux horreur ">
+  <link rel="icon" href="./assets/images/favicon.ico"/>
+  <link rel="stylesheet" href="./quizz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+  <header class="site-header" role="banner">
+    <div class="container-header">
+      <a class="site-logo" href="/index.html">Accueil</a>
+    </div>
+  </header>
+
+<body>
+  <main>
+    <div class="container2">
+      <h1>👻 QUIZ D'HORREUR 👻</h1>
+      <p class="subtitle">Osez-vous affronter vos peurs ?</p>
+
+      <div id="start-screen" class="active">
+        <p style="text-align: center; color: #fff; font-size: 1.1em; line-height: 1.8;">
+          Bienvenue dans le quiz d'horreur le plus terrifiant !<br>
+          Testez vos connaissances sur les films, livres et légendes d'horreur.<br>
+          10 questions vous attendent dans l'ombre...<br>
+          Êtes-vous prêt ?
+        </p>
+        <button class="start-btn" onclick="startQuiz()">COMMENCER LE QUIZ</button>
+      </div>
+
+      <div id="quiz-screen">
+        <div class="progress">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="question-container">
+          <div class="question-number" id="question-number"></div>
+          <div class="question" id="question"></div>
+          <div class="options" id="options"></div>
+        </div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Question Suivante</button>
+      </div>
+
+      <div id="result-screen">
+        <div class="score" id="final-score"></div>
+        <div class="result-message" id="result-message"></div>
+        <button class="restart-btn" onclick="restartQuiz()">RECOMMENCER</button>
+      </div>
+    </div>
+  </main>
+</body>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container-footer">
+      <p>&copy; 2025 RedRoom. All nightmares reserved.</p>
+    </div>
+  </footer>
+
+<script src="/script.js" defer></script>
+<script src="quizz.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+/* Import de la police Sixtyfour */
+@import url("https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0033 0%, #1a0066 50%, #0f0a33 100%);
+  min-height: 100vh;
+  font-family: "Sixtyfour", sans-serif;
+}
+
+/* Header avec bouton retour */
+.header {
+  padding: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Bouton rétro bleu-violet */
+.return_button,
+.button_reset {
+  font-family: "Sixtyfour", sans-serif;
+  font-size: 16px;
+  color: #00ddff;
+  background-color: #1a0033;
+  border: 3px solid #00ddff;
+  padding: 18px 36px;
+  letter-spacing: 1px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 221, 255, 0.7),
+    inset 0 0 10px rgba(0, 221, 255, 0.3);
+  text-shadow: 0 0 6px rgba(0, 221, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cacher {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  cursor: pointer;
+  text-align: end;
+}
+
+/* Effet hover – magenta/violet */
+.return_button:hover,
+.button_reset:hover {
+  color: #cc00ff;
+  border-color: #dd00ff;
+  box-shadow: 0 0 15px rgba(204, 0, 255, 0.8),
+    inset 0 0 10px rgba(221, 0, 255, 0.4);
+  text-shadow: 0 0 6px rgba(204, 0, 255, 0.8);
+  transform: scale(1.05);
+}
+
+/* Container principal du jeu */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 100px);
+  gap: 30px;
+}
+
+/* Titre du jeu */
+.game-title {
+  text-align: center;
+  font-family: "Sixtyfour", sans-serif;
+  font-size: 48px;
+  background: linear-gradient(180deg, #00ddff 0%, #6644ff 50%, #cc00ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(102, 68, 255, 0.8),
+    0 0 40px rgba(136, 119, 255, 0.5);
+  letter-spacing: 8px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(102, 68, 255, 0.8),
+      0 0 40px rgba(136, 119, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(119, 102, 255, 1),
+      0 0 60px rgba(170, 153, 255, 0.7);
+  }
+}
+
+/* Section du jeu avec grille et joueurs */
+.game-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Section de la grille */
+.game {
+  display: flex;
+  gap: 15px;
+  background: radial-gradient(circle at center, #0a0033 0%, #000 100%);
+  padding: 20px;
+  border-radius: 20px;
+  border: 2px solid rgba(102, 68, 255, 0.3);
+  box-shadow: 0 0 40px rgba(102, 68, 255, 0.4),
+    inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Colonnes */
+.colon1,
+.colon2,
+.colon3 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Cases du plateau */
+.game div[class^="case"] {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(145deg, #0a0033, #05001a);
+  border: 3px solid #6644ff;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(102, 68, 255, 0.7),
+    inset 0 0 10px rgba(102, 68, 255, 0.2);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60px;
+  font-family: "Sixtyfour", sans-serif;
+}
+
+/* Effet hover sur une case */
+.game div[class^="case"]:hover {
+  border-color: #8877ff;
+  box-shadow: 0 0 18px rgba(136, 119, 255, 0.8),
+    inset 0 0 10px rgba(136, 119, 255, 0.3);
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #1a0066, #0a0033);
+}
+
+/* Effet de clic */
+.game div[class^="case"]:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px rgba(136, 119, 255, 0.5) inset;
+}
+
+/* Images dans les cases */
+.game div[class^="case"] img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 10px rgba(136, 119, 255, 0.5));
+}
+
+/* Styles des joueurs */
+.players {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.player {
+  font-family: "Sixtyfour", sans-serif;
+  font-size: 24px;
+  color: #6644ff;
+  text-shadow: 0 0 10px rgba(102, 68, 255, 0.6);
+  padding: 15px 25px;
+  background: linear-gradient(145deg, #0a0033, #05001a);
+  border: 3px solid #6644ff;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(102, 68, 255, 0.5),
+    inset 0 0 10px rgba(102, 68, 255, 0.2);
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 200px;
+}
+
+.player.active {
+  color: #00ddff;
+  border-color: #00ddff;
+  box-shadow: 0 0 20px rgba(0, 221, 255, 0.8),
+    inset 0 0 10px rgba(0, 221, 255, 0.3);
+  text-shadow: 0 0 10px rgba(0, 221, 255, 0.8);
+  transform: scale(1.1);
+  background: linear-gradient(145deg, #1a0066, #0a0033);
+}
+
+/* Section bouton reset */
+.button-section {
+  margin-top: 20px;
+}
+
+/* texte de score */
+.score_player1_text,
+.score_player2_text {
+  color: #8877ff;
+  margin: 20px;
+  font-size: 18px;
+  text-shadow: 0 0 10px rgba(136, 119, 255, 0.6);
+}
+
+.score_player1_text span,
+.score_player2_text span {
+  color: #00ddff;
+  text-shadow: 0 0 10px rgba(0, 221, 255, 0.8);
+  font-weight: bold;
+}
+
+.groupScore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(145deg, #0a0033, #05001a);
+  padding: 20px;
+  border-radius: 12px;
+  border: 2px solid rgba(102, 68, 255, 0.4);
+  box-shadow: 0 0 15px rgba(102, 68, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .game-section {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .players {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .game-title {
+    font-size: 32px;
+  }
+
+  .game div[class^="case"] {
+    width: 90px;
+    height: 90px;
+    font-size: 45px;
+  }
+
+  .game div[class^="case"] img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-title {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+
+  .game div[class^="case"] {
+    width: 70px;
+    height: 70px;
+    font-size: 35px;
+  }
+
+  .game div[class^="case"] img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .player {
+    font-size: 18px;
+    min-width: 150px;
+    padding: 10px 15px;
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Hub - Mes Projets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4b 50%, #0a0e27 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Effet scanlines animé */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 128, 0.03),
+                rgba(255, 0, 128, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1;
+            animation: scanlines 8s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(10px); }
+        }
+
+        /* Titre principal avec effet neon */
+        .title-neon {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3rem;
+            background: linear-gradient(90deg, #00ff88, #00ffff, #ff00ff, #00ff88);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            letter-spacing: 4px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        /* Cartes arcade */
+        .arcade-card {
+            display: flex;
+            flex-direction: column;
+            height: 475px;
+            background: rgba(20, 30, 60, 0.8);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #00ff88, #00ffff, #ff00ff) 1;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            backdrop-filter: blur(10px);
+
+        }
+
+        .arcade-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #00ff88, #00ffff, #ff00ff, #00ff88);
+            border-radius: 8px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: none;
+        }
+
+        .arcade-card:hover::before {
+            opacity: 0.3;
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 0, 255, 0.8); }
+        }
+
+        .arcade-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6),
+                        inset 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .arcade-card-image {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 255, 255, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff88;
+            font-size: 0.8rem;
+            text-align: center;
+            border-bottom: 2px dashed rgba(0, 255, 136, 0.3);
+            font-family: 'Courier New', monospace;
+        }
+
+        .arcade-card-content {
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem;
+        }
+
+        .arcade-card-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: #00ff88;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .arcade-card-desc {
+
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.6;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .arcade-button {
+            background: linear-gradient(135deg, #00ff88, #00ffff);
+            color: #0a0e27;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+
+        .arcade-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.8),
+                        0 0 30px rgba(0, 255, 255, 0.6);
+            background: linear-gradient(135deg, #00ffff, #ff00ff);
+        }
+
+        .arcade-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Container */
+        .container-main {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        /* Header */
+        .arcade-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .arcade-subtitle {
+            font-size: 1.2rem;
+            color: #00ffff;
+            margin-top: 1rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Grid */
+        .arcade-grid {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .arcade-grid a{
+                        width: 30%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-neon {
+                font-size: 1.8rem;
+            }
+            
+            .arcade-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .arcade-card-title {
+                font-size: 1rem;
+            }
+        }
+
+        /* Sparkles effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <div class="arcade-header">
+            <h1 class="title-neon">ARCADE HUB</h1>
+        </div>
+
+        <div class="arcade-grid">
+            <!-- Carte 1 -->
+            <a href="./escapegame-main" style="text-decoration: none;">
+                <div class="arcade-card">
+                    <div class="arcade-card-image">
+                        <img src="./picture/redroom.png" />
+                    </div>
+                    <div class="arcade-card-content">
+                        <div class="arcade-card-title">RedRoom</div>
+                        <p class="arcade-card-desc">
+                            Oserez vous participer à ces jeux diaboliques?
+                        </p>
+                        <button class="arcade-button">Play →</button>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Carte 2 -->
+            <a href="./Mini-Arcade-JS-main" style="text-decoration: none;">
+                <div class="arcade-card">
+                    <div class="arcade-card-image">
+                        <img src="./picture/game-fusion.png" />
+                    </div>
+                    <div class="arcade-card-content">
+                        <div class="arcade-card-title">MAZE RUNNER</div>
+                        <p class="arcade-card-desc">
+                            Retrouvez des jeux iconique dans l'ambiance d'une borne d'arcade.
+                        </p>
+                        <button class="arcade-button">Play →</button>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Carte 3 -->
+            <a href="./Projet-Arcade-main" style="text-decoration: none;">
+                <div class="arcade-card">
+                    <div class="arcade-card-image">
+                        
+                    </div>
+                    <div class="arcade-card-content">
+                        <div class="arcade-card-title">Arcade Main</div>
+                        <p class="arcade-card-desc">
+                            Redécouvrez des jeu classique en version web.
+                        </p>
+                        <button class="arcade-button">Play →</button>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
