@@ -97,9 +97,9 @@ function initGameCarousel() {
     },
     {
       name: "Fusionn clicker",
-      image: "./asset/img/Fusionclicker.png",
-      imageDesktop: "./asset/img/Fusionclicker.png",
-      link: "./html/Fusionclicker.html",
+      image: "./asset/img/fusionclicker.png",
+      imageDesktop: "./asset/img/fusionclicker.png",
+      link: "./html/fusionclicker.html",
     },
     {
       name: "pierre feuille ciseaux",
